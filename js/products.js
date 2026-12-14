@@ -1,113 +1,9 @@
 (function () {
   const WHATSAPP = "917303095509";
 
-  const CATALOG = {
-    ro: [
-      {
-        id: "ro-pureflow-7",
-        name: "PureFlow RO 7-Stage",
-        description: "Mineral retention RO with UV + UF for homes. Soft taste, steady flow.",
-        mrp: 18999,
-        price: 14999,
-        colors: [
-          { name: "White", hex: "#f4f7fb", image: "assets/products/ro-white.svg" },
-          { name: "Black", hex: "#1c2430", image: "assets/products/ro-black.svg" },
-          { name: "Blue", hex: "#1a6cf0", image: "assets/products/ro-blue.svg" },
-        ],
-      },
-      {
-        id: "ro-crystal-max",
-        name: "Crystal Max Copper RO",
-        description: "Copper-infused tank with smart LED indicators and low maintenance filters.",
-        mrp: 22999,
-        price: 17999,
-        colors: [
-          { name: "Silver", hex: "#c5ced8", image: "assets/products/ro-silver.svg" },
-          { name: "Navy", hex: "#0b3d91", image: "assets/products/ro-navy.svg" },
-        ],
-      },
-      {
-        id: "ro-compact-wall",
-        name: "AquaCompact Wall RO",
-        description: "Space-saving wall mount for apartments. Quiet pump, easy service access.",
-        mrp: 15999,
-        price: 12499,
-        colors: [
-          { name: "White", hex: "#f4f7fb", image: "assets/products/ro-white.svg" },
-          { name: "Grey", hex: "#8a96a8", image: "assets/products/ro-grey.svg" },
-        ],
-      },
-    ],
-    ionizer: [
-      {
-        id: "ion-alkaline-pro",
-        name: "Alkaline Ionizer Pro",
-        description: "pH-balanced ionized water with multi-plate electrolysis and digital display.",
-        mrp: 34999,
-        price: 27999,
-        colors: [
-          { name: "White", hex: "#f4f7fb", image: "assets/products/ion-white.svg" },
-          { name: "Black", hex: "#1c2430", image: "assets/products/ion-black.svg" },
-        ],
-      },
-      {
-        id: "ion-home-slim",
-        name: "Home Slim Ionizer",
-        description: "Slim countertop unit for daily alkaline drinking water and cooking.",
-        mrp: 26999,
-        price: 21999,
-        colors: [
-          { name: "Silver", hex: "#c5ced8", image: "assets/products/ion-silver.svg" },
-          { name: "Blue", hex: "#1a6cf0", image: "assets/products/ion-blue.svg" },
-        ],
-      },
-      {
-        id: "ion-family-plus",
-        name: "Family Plus Ionizer",
-        description: "High-output ionizer for larger families with preset water modes.",
-        mrp: 39999,
-        price: 32999,
-        colors: [
-          { name: "White", hex: "#f4f7fb", image: "assets/products/ion-white.svg" },
-          { name: "Navy", hex: "#0b3d91", image: "assets/products/ion-navy.svg" },
-        ],
-      },
-    ],
-    "shink-ro": [
-      {
-        id: "shink-ultra",
-        name: "Shink Ultra RO",
-        description: "Shink series RO with enhanced membrane life and mineral cartridge.",
-        mrp: 20999,
-        price: 16499,
-        colors: [
-          { name: "White", hex: "#f4f7fb", image: "assets/products/shink-white.svg" },
-          { name: "Blue", hex: "#1a6cf0", image: "assets/products/shink-blue.svg" },
-        ],
-      },
-      {
-        id: "shink-smart",
-        name: "Shink Smart Touch RO",
-        description: "Touch panel controls, auto flush, and TDS display for clear monitoring.",
-        mrp: 24999,
-        price: 19999,
-        colors: [
-          { name: "Black", hex: "#1c2430", image: "assets/products/shink-black.svg" },
-          { name: "Silver", hex: "#c5ced8", image: "assets/products/shink-silver.svg" },
-        ],
-      },
-      {
-        id: "shink-mini",
-        name: "Shink Mini Kitchen RO",
-        description: "Compact under-sink friendly design with strong purification stages.",
-        mrp: 17499,
-        price: 13999,
-        colors: [
-          { name: "White", hex: "#f4f7fb", image: "assets/products/shink-white.svg" },
-          { name: "Grey", hex: "#8a96a8", image: "assets/products/shink-grey.svg" },
-        ],
-      },
-    ],
+  const STATIC_CATALOG = {
+    ionizer: [],
+    "shink-ro": [],
     parts: [
       {
         id: "part-sediment",
@@ -140,6 +36,37 @@
     ],
   };
 
+  function getCatalogItems(key) {
+    if (key === "ro" && window.NAND_RO_CATALOG && window.NAND_RO_CATALOG.length) {
+      return window.NAND_RO_CATALOG;
+    }
+    if (key === "parts" && window.NAND_PARTS_CATALOG && window.NAND_PARTS_CATALOG.length) {
+      return window.NAND_PARTS_CATALOG;
+    }
+    if (key === "ionizer" && window.NAND_IONIZER_CATALOG && window.NAND_IONIZER_CATALOG.length) {
+      return window.NAND_IONIZER_CATALOG;
+    }
+    if (key === "shink-ro" && window.NAND_SHINK_CATALOG && window.NAND_SHINK_CATALOG.length) {
+      return window.NAND_SHINK_CATALOG;
+    }
+    return STATIC_CATALOG[key] || [];
+  }
+
+  function findProduct(catalogKey, productId) {
+    return getCatalogItems(catalogKey).find(function (p) {
+      return p.id === productId;
+    });
+  }
+
+  function productDetailHref(catalogKey, productId) {
+    return (
+      "product.html?cat=" +
+      encodeURIComponent(catalogKey) +
+      "&id=" +
+      encodeURIComponent(productId)
+    );
+  }
+
   function formatINR(n) {
     return "₹" + Number(n).toLocaleString("en-IN");
   }
@@ -147,6 +74,25 @@
   function saveLabel(mrp, price) {
     const pct = Math.round(((mrp - price) / mrp) * 100);
     return pct + "% off";
+  }
+
+  function hasDiscount(mrp, price) {
+    return mrp > price;
+  }
+
+  function buildPriceRowHTML(mrp, price) {
+    if (!hasDiscount(mrp, price)) {
+      return '<span class="price-now">' + formatINR(price) + "</span>";
+    }
+    return (
+      '<span class="price-now">' +
+      formatINR(price) +
+      '</span><span class="price-mrp">' +
+      formatINR(mrp) +
+      '</span><span class="price-save">' +
+      saveLabel(mrp, price) +
+      "</span>"
+    );
   }
 
   function buildWhatsAppUrl(product, colorName, qty) {
@@ -166,19 +112,102 @@
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
   }
 
-  function createProductCard(product) {
+  function stopNav(e) {
+    e.stopPropagation();
+  }
+
+  function createCompactRoCard(product, catalogKey) {
+    const detailUrl = productDetailHref(catalogKey, product.id);
+    const colorName =
+      (product.colors && product.colors[0] && product.colors[0].name) || "";
+    const primaryImage =
+      (product.colors && product.colors[0] && product.colors[0].image) ||
+      (product.images && product.images[0]) ||
+      "";
+
     const card = document.createElement("article");
-    card.className = "product-card";
+    card.className = "product-card product-card--linkable product-card--compact";
     card.dataset.productId = product.id;
 
-    let colorIndex = 0;
-    let qty = 1;
+    const hit = document.createElement("a");
+    hit.className = "product-card-hit";
+    hit.href = detailUrl;
+    hit.setAttribute("aria-label", product.name);
+    card.appendChild(hit);
 
     const media = document.createElement("div");
     media.className = "product-media";
     const img = document.createElement("img");
     img.alt = product.name;
-    img.src = product.colors[0].image;
+    img.src = primaryImage;
+    media.appendChild(img);
+
+    const body = document.createElement("div");
+    body.className = "product-body";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const desc = document.createElement("p");
+    desc.className = "product-desc";
+    desc.textContent = product.description || "";
+
+    const prices = document.createElement("div");
+    prices.className = "price-row";
+    prices.innerHTML = buildPriceRowHTML(product.mrp, product.price);
+
+    body.appendChild(title);
+    body.appendChild(desc);
+
+    if (catalogKey === "ro" || catalogKey === "ionizer" || catalogKey === "parts") {
+      const orderBtn = document.createElement("a");
+      orderBtn.className = "btn btn-whatsapp btn-compact";
+      orderBtn.href = buildWhatsAppUrl(product, colorName, 1);
+      orderBtn.target = "_blank";
+      orderBtn.rel = "noopener noreferrer";
+      orderBtn.textContent = "Order Now";
+      orderBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        stopNav(e);
+        window.open(buildWhatsAppUrl(product, colorName, 1), "_blank", "noopener,noreferrer");
+      });
+
+      const buyRow = document.createElement("div");
+      buyRow.className = "product-buy-row";
+      buyRow.appendChild(prices);
+      buyRow.appendChild(orderBtn);
+      body.appendChild(buyRow);
+    } else {
+      body.appendChild(prices);
+    }
+    card.appendChild(media);
+    card.appendChild(body);
+    return card;
+  }
+
+  function createProductCard(product, catalogKey) {
+    if (catalogKey === "ro" || catalogKey === "ionizer" || catalogKey === "parts" || catalogKey === "shink-ro") {
+      return createCompactRoCard(product, catalogKey);
+    }
+
+    const linkable = Boolean(product.bodyHtml);
+    const card = document.createElement("article");
+    card.className = "product-card" + (linkable ? " product-card--linkable" : "");
+    card.dataset.productId = product.id;
+
+    let colorIndex = 0;
+    let qty = 1;
+
+    const primaryImage =
+      (product.colors && product.colors[0] && product.colors[0].image) ||
+      (product.images && product.images[0]) ||
+      "";
+
+    const media = document.createElement("div");
+    media.className = "product-media";
+    const img = document.createElement("img");
+    img.alt = product.name;
+    img.src = primaryImage;
     media.appendChild(img);
 
     const body = document.createElement("div");
@@ -193,23 +222,16 @@
 
     const prices = document.createElement("div");
     prices.className = "price-row";
-    prices.innerHTML =
-      '<span class="price-now">' +
-      formatINR(product.price) +
-      '</span><span class="price-mrp">' +
-      formatINR(product.mrp) +
-      '</span><span class="price-save">' +
-      saveLabel(product.mrp, product.price) +
-      "</span>";
+    prices.innerHTML = buildPriceRowHTML(product.mrp, product.price);
 
     const colorWrap = document.createElement("div");
     const colorLabel = document.createElement("span");
     colorLabel.className = "field-label";
-    colorLabel.textContent = "Color";
+    colorLabel.textContent = product.colors.length > 1 ? "Variant" : "Color";
     const swatches = document.createElement("div");
     swatches.className = "swatches";
     swatches.setAttribute("role", "group");
-    swatches.setAttribute("aria-label", "Choose color");
+    swatches.setAttribute("aria-label", "Choose variant");
 
     product.colors.forEach(function (color, index) {
       const btn = document.createElement("button");
@@ -219,9 +241,10 @@
       btn.title = color.name;
       btn.setAttribute("aria-label", color.name);
       btn.setAttribute("aria-pressed", index === 0 ? "true" : "false");
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        stopNav(e);
         colorIndex = index;
-        img.src = color.image;
+        if (color.image) img.src = color.image;
         swatches.querySelectorAll(".swatch").forEach(function (s, i) {
           s.setAttribute("aria-pressed", i === index ? "true" : "false");
         });
@@ -263,15 +286,19 @@
       input.value = String(qty);
     }
 
-    minus.addEventListener("click", function () {
+    minus.addEventListener("click", function (e) {
+      stopNav(e);
       syncQty(qty - 1);
     });
-    plus.addEventListener("click", function () {
+    plus.addEventListener("click", function (e) {
+      stopNav(e);
       syncQty(qty + 1);
     });
-    input.addEventListener("change", function () {
+    input.addEventListener("change", function (e) {
+      stopNav(e);
       syncQty(input.value);
     });
+    input.addEventListener("click", stopNav);
 
     qtyRow.appendChild(minus);
     qtyRow.appendChild(input);
@@ -281,6 +308,14 @@
 
     const actions = document.createElement("div");
     actions.className = "product-actions";
+    if (linkable) {
+      const detailsLink = document.createElement("a");
+      detailsLink.className = "btn btn-secondary btn-details";
+      detailsLink.href = productDetailHref(catalogKey, product.id);
+      detailsLink.textContent = "View details";
+      actions.appendChild(detailsLink);
+    }
+
     const orderBtn = document.createElement("a");
     orderBtn.className = "btn btn-whatsapp";
     orderBtn.href = buildWhatsAppUrl(product, product.colors[0].name, 1);
@@ -288,6 +323,7 @@
     orderBtn.rel = "noopener noreferrer";
     orderBtn.textContent = "Order Now";
     orderBtn.addEventListener("click", function (e) {
+      stopNav(e);
       e.preventDefault();
       const colorName = product.colors[colorIndex].name;
       window.open(buildWhatsAppUrl(product, colorName, qty), "_blank", "noopener,noreferrer");
@@ -297,12 +333,37 @@
     body.appendChild(title);
     body.appendChild(desc);
     body.appendChild(prices);
-    body.appendChild(colorWrap);
+    if (catalogKey !== "parts") {
+      body.appendChild(colorWrap);
+    }
     body.appendChild(qtyWrap);
     body.appendChild(actions);
 
     card.appendChild(media);
     card.appendChild(body);
+
+    if (linkable) {
+      const detailUrl = productDetailHref(catalogKey, product.id);
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "link");
+      card.setAttribute("aria-label", "View " + product.name);
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("button, a, input")) return;
+        window.location.href = detailUrl;
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          window.location.href = detailUrl;
+        }
+      });
+      title.classList.add("product-title-link");
+      media.addEventListener("click", function (e) {
+        if (e.target.closest("button, a, input")) return;
+        window.location.href = detailUrl;
+      });
+    }
+
     return card;
   }
 
@@ -310,12 +371,23 @@
     const root = document.querySelector("[data-catalog]");
     if (!root) return;
     const key = root.getAttribute("data-catalog");
-    const items = CATALOG[key] || [];
+    const items = getCatalogItems(key);
     root.innerHTML = "";
     items.forEach(function (product) {
-      root.appendChild(createProductCard(product));
+      root.appendChild(createProductCard(product, key));
     });
   }
+
+  window.NandAquaCatalog = {
+    WHATSAPP: WHATSAPP,
+    getCatalogItems: getCatalogItems,
+    findProduct: findProduct,
+    productDetailHref: productDetailHref,
+    formatINR: formatINR,
+    buildPriceRowHTML: buildPriceRowHTML,
+    buildWhatsAppUrl: buildWhatsAppUrl,
+    hasDiscount: hasDiscount,
+  };
 
   document.addEventListener("DOMContentLoaded", mountCatalog);
 })();
