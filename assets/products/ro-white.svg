@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img">
+  <defs>
+    <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fd0ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#4a9fff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect x="48" y="36" width="144" height="200" rx="28" fill="#f7fbff" stroke="#0b3d91" stroke-width="3"/>
+  <rect x="68" y="58" width="104" height="90" rx="16" fill="url(#tank)"/>
+  <rect x="78" y="160" width="84" height="12" rx="6" fill="#0b3d91" opacity="0.85"/>
+  <rect x="78" y="182" width="84" height="12" rx="6" fill="#0b3d91" opacity="0.55"/>
+  <circle cx="120" cy="220" r="8" fill="#0b3d91"/>
+  <path d="M96 28 h48 v14 h-48z" fill="#0b3d91"/>
+</svg>

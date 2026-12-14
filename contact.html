@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us — Nand Aqua</title>
+    <meta name="description" content="Contact Nand Aqua for RO, ionizer, and parts orders." />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Nand Aqua home">
+          <img src="assets/logo.png" alt="Nand Aqua" />
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ro.html">RO</a>
+          <a href="ionizer.html">Ionizer</a>
+          <a href="shink-ro.html">Shink RO</a>
+          <a href="parts.html">Parts</a>
+          <a class="active" href="contact.html">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <h1>Contact Us</h1>
+          <svg class="wave wave-sm" viewBox="0 0 120 12" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0,8 C20,0 40,12 60,6 C80,0 100,12 120,4 L120,12 L0,12 Z"
+            />
+          </svg>
+          <p>Reach us on WhatsApp for fast orders, or send a message below.</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0.5rem">
+        <div class="container contact-layout">
+          <div class="contact-panel">
+            <h2 style="margin-top: 0; font-family: var(--font-display); color: var(--navy-deep)">
+              Get in touch
+            </h2>
+            <ul class="contact-list">
+              <li>
+                <strong>WhatsApp / Mobile</strong>
+                <a href="https://wa.me/917303095509" target="_blank" rel="noopener noreferrer"
+                  >+91-7303095509</a
+                >
+              </li>
+              <li>
+                <strong>Email</strong>
+                <a href="mailto:your@email.com">your@email.com</a>
+              </li>
+              <li>
+                <strong>Address</strong>
+                Your Street Address, City, State, PIN
+              </li>
+              <li>
+                <strong>Website</strong>
+                <a href="#">www.yourwebsite.com</a>
+              </li>
+            </ul>
+            <div class="social-row">
+              <a href="#">Facebook</a>
+              <a href="#">Instagram</a>
+              <a href="#">YouTube</a>
+            </div>
+            <p style="margin-top: 1.5rem">
+              <a
+                class="btn btn-whatsapp"
+                style="display: inline-flex; width: auto"
+                href="https://wa.me/917303095509"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Message on WhatsApp</a
+              >
+            </p>
+          </div>
+
+          <div class="contact-form-wrap">
+            <h2 style="margin-top: 0; font-family: var(--font-display); color: var(--navy-deep)">
+              Send a message
+            </h2>
+            <form class="form-grid" id="contact-form" action="mailto:your@email.com" method="get" enctype="text/plain">
+              <label>
+                Name
+                <input type="text" name="name" required placeholder="Your name" />
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" required placeholder="Your mobile number" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com" />
+              </label>
+              <label>
+                Message
+                <textarea name="body" required placeholder="How can we help?"></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Send via email</button>
+            </form>
+            <p class="form-note">
+              This form opens your email app (mailto). Replace
+              <code>your@email.com</code> with your real address, or connect a form backend later.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="Nand Aqua" />
+          <p>Pure water solutions for homes and businesses across India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="ro.html">RO</a></li>
+            <li><a href="ionizer.html">Ionizer</a></li>
+            <li><a href="shink-ro.html">Shink RO</a></li>
+            <li><a href="parts.html">Parts</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/917303095509" target="_blank" rel="noopener noreferrer"
+                >+91-7303095509</a
+              >
+            </li>
+            <li><a href="mailto:your@email.com">your@email.com</a></li>
+            <li>Your Street Address, City, PIN</li>
+            <li>www.yourwebsite.com</li>
+          </ul>
+          <div class="social-row">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> Nand Aqua. All rights reserved.</span>
+        <span>Replace placeholder email, address &amp; social links anytime.</span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var fd = new FormData(e.target);
+        var subject = encodeURIComponent("Nand Aqua enquiry from " + (fd.get("name") || ""));
+        var body = encodeURIComponent(
+          "Name: " +
+            fd.get("name") +
+            "\nPhone: " +
+            fd.get("phone") +
+            "\nEmail: " +
+            fd.get("email") +
+            "\n\n" +
+            fd.get("body")
+        );
+        window.location.href = "mailto:your@email.com?subject=" + subject + "&body=" + body;
+      });
+    </script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
