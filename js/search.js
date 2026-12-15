@@ -2,7 +2,6 @@
   var CATALOGS = [
     { key: "ro", label: "RO" },
     { key: "ionizer", label: "Ionizer" },
-    { key: "shink-ro", label: "Shink RO" },
     { key: "parts", label: "Parts" },
   ];
 

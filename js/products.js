@@ -3,7 +3,6 @@
 
   const STATIC_CATALOG = {
     ionizer: [],
-    "shink-ro": [],
     parts: [
       {
         id: "part-sediment",
@@ -37,17 +36,19 @@
   };
 
   function getCatalogItems(key) {
-    if (key === "ro" && window.NAND_RO_CATALOG && window.NAND_RO_CATALOG.length) {
-      return window.NAND_RO_CATALOG;
+    if (key === "shink-ro") key = "ro";
+    if (key === "ro") {
+      const roItems =
+        window.NAND_RO_CATALOG && window.NAND_RO_CATALOG.length ? window.NAND_RO_CATALOG : [];
+      const shinkItems =
+        window.NAND_SHINK_CATALOG && window.NAND_SHINK_CATALOG.length ? window.NAND_SHINK_CATALOG : [];
+      if (roItems.length || shinkItems.length) return roItems.concat(shinkItems);
     }
     if (key === "parts" && window.NAND_PARTS_CATALOG && window.NAND_PARTS_CATALOG.length) {
       return window.NAND_PARTS_CATALOG;
     }
     if (key === "ionizer" && window.NAND_IONIZER_CATALOG && window.NAND_IONIZER_CATALOG.length) {
       return window.NAND_IONIZER_CATALOG;
-    }
-    if (key === "shink-ro" && window.NAND_SHINK_CATALOG && window.NAND_SHINK_CATALOG.length) {
-      return window.NAND_SHINK_CATALOG;
     }
     return STATIC_CATALOG[key] || [];
   }
@@ -159,7 +160,7 @@
     body.appendChild(title);
     body.appendChild(desc);
 
-    if (catalogKey === "ro" || catalogKey === "ionizer" || catalogKey === "parts") {
+    if (catalogKey === "ro" || catalogKey === "ionizer" || catalogKey === "parts" || catalogKey === "shink-ro") {
       const orderBtn = document.createElement("a");
       orderBtn.className = "btn btn-whatsapp btn-compact";
       orderBtn.href = buildWhatsAppUrl(product, colorName, 1);
@@ -368,13 +369,15 @@
   }
 
   function mountCatalog() {
-    const root = document.querySelector("[data-catalog]");
-    if (!root) return;
-    const key = root.getAttribute("data-catalog");
-    const items = getCatalogItems(key);
-    root.innerHTML = "";
-    items.forEach(function (product) {
-      root.appendChild(createProductCard(product, key));
+    document.querySelectorAll("[data-catalog]").forEach(function (root) {
+      const key = root.getAttribute("data-catalog");
+      let items = getCatalogItems(key);
+      const limit = parseInt(root.getAttribute("data-catalog-limit") || "", 10);
+      if (limit > 0) items = items.slice(0, limit);
+      root.innerHTML = "";
+      items.forEach(function (product) {
+        root.appendChild(createProductCard(product, key));
+      });
     });
   }
 

@@ -3,7 +3,6 @@
   var CATALOGS = {
     ro: { global: "NAND_RO_CATALOG", page: "ro.html" },
     ionizer: { global: "NAND_IONIZER_CATALOG", page: "ionizer.html" },
-    "shink-ro": { global: "NAND_SHINK_CATALOG", page: "shink-ro.html" },
     parts: { global: "NAND_PARTS_CATALOG", page: "parts.html" },
   };
 
@@ -12,6 +11,11 @@
   }
 
   function catalogItems(key) {
+    var api = window.NandAquaCatalog;
+    if (api && typeof api.getCatalogItems === "function") {
+      var items = api.getCatalogItems(key);
+      if (Array.isArray(items)) return items;
+    }
     var meta = CATALOGS[key];
     var list = meta && window[meta.global];
     return Array.isArray(list) ? list : [];
@@ -62,6 +66,7 @@
     var root = document.querySelector("[data-home-picks]");
     if (!root) return;
     var grid = root.querySelector("[data-home-picks-grid]");
+    if (!grid) return;
     var more = root.querySelector("[data-home-picks-more]");
     if (!CATALOGS[key]) key = "ro";
     var meta = CATALOGS[key];

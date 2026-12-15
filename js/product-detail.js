@@ -3,12 +3,12 @@
   if (!api) return;
 
   const params = new URLSearchParams(window.location.search);
-  const catalogKey = params.get("cat") || "ro";
+  const requestedKey = params.get("cat") || "ro";
+  const catalogKey = requestedKey === "shink-ro" ? "ro" : requestedKey;
   const productId = params.get("id");
-  const catalogHref =
-    catalogKey === "ro" ? "ro.html" : catalogKey === "shink-ro" ? "shink-ro.html" : catalogKey + ".html";
+  const catalogHref = catalogKey === "ro" ? "ro.html" : catalogKey + ".html";
   const catalogLabel =
-    catalogKey === "ro" ? "RO" : catalogKey === "shink-ro" ? "Shink RO" : catalogKey.charAt(0).toUpperCase() + catalogKey.slice(1);
+    catalogKey === "ro" ? "RO" : catalogKey.charAt(0).toUpperCase() + catalogKey.slice(1);
 
   document.querySelectorAll(".nav a").forEach(function (link) {
     const href = link.getAttribute("href") || "";
